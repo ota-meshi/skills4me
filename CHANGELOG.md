@@ -1,5 +1,12 @@
 # skills4me
 
+## 0.4.0
+
+### Minor Changes
+
+- fbed27d: Update Gunshi to v1, which rewords argument errors: `skills4me link . extra` now reports `Unexpected positional argument: extra` instead of `Unexpected argument "extra".`
+- fbed27d: Accept options before the command name, such as `skills4me --agent codex link`.
+
 ## 0.3.0
 
 ### Minor Changes
