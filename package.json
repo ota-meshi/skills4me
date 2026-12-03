@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "gunshi": "^0.37.3"
+    "gunshi": "^1.0.0-rc.13"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

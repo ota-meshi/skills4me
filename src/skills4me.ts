@@ -3,7 +3,7 @@
 import { isCancel, select } from "@clack/prompts"
 import { cli, define, type SubCommandable } from "gunshi"
 import packageInfo from "../package.json" with { type: "json" }
-import { validatePositionals } from "./arguments.ts"
+import { rejectRestArguments } from "./arguments.ts"
 import { adopt } from "./commands/adopt.ts"
 import { detect } from "./commands/detect.ts"
 import { link } from "./commands/link.ts"
@@ -14,8 +14,8 @@ const subCommands = { link, detect, adopt }
 const cliOptions = {
   name,
   version,
-  strict: true,
-  onBeforeCommand: validatePositionals,
+  strictPositionals: true,
+  onBeforeCommand: rejectRestArguments,
   renderHeader: null,
   renderValidationErrors: null,
 }
