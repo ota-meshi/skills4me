@@ -21,10 +21,10 @@ void test("rejects empty or missing path values instead of treating them as omit
     ["link", ""],
     ["adopt", "--to", ""],
     ["adopt", "--to="],
-    ["adopt", "--to"],
   ]) {
     expectRejection(args, /Expected a non-empty path/)
   }
+  expectRejection(["adopt", "--to"], /Option '--to' requires a value/u)
 })
 
 void test("rejects --skills-dir for link and adopt", () => {
@@ -40,25 +40,25 @@ void test("rejects agent names that the skills CLI does not use", () => {
   for (const command of ["link", "detect", "adopt"]) {
     expectRejection(
       [command, "--agent", "claude"],
-      /Optional argument '--agent' or '-a' should be chosen from 'enum'/u,
+      /Invalid value for '--agent' or '-a': expected one of /u,
     )
   }
 })
 
-void test("rejects positionals Gunshi does not consume", () => {
+void test("rejects positionals that commands do not take", () => {
   for (const args of [
     ["link", "checkout", "extra"],
-    ["link", "--", "extra"],
     ["detect", "extra"],
     ["adopt", "extra"],
   ]) {
-    expectRejection(args, /Unexpected argument "extra"/)
+    expectRejection(args, /Unexpected positional argument: extra/u)
   }
 })
 
-void test("requires a command token separate from option values", () => {
-  expectRejection(
-    ["--to", "adopt"],
-    /Specify the adopt command separately from option values/,
-  )
+void test("rejects arguments after --", () => {
+  expectRejection(["link", "--", "extra"], /Unexpected argument "extra"/u)
+})
+
+void test("does not take an option value as a command name", () => {
+  expectRejection(["--to", "adopt"], /Unknown option: --to/u)
 })
