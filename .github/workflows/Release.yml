@@ -41,7 +41,7 @@ jobs:
       - name: Test
         run: npm test
       - name: Create Release Pull Request or Publish to npm
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           version-script: npm run version-packages
           publish-script: npm run release
